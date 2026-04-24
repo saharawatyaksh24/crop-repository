@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Crop Advisory System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="logo">SmartAgro</div>
+        <nav class="nav-links">
+            <a href="#">Home</a>
+            <a href="#">Advisory</a>
+            <a href="#">Dashboard</a>
+            <a href="#">Contact</a>
+            <button class="login-btn">Login / Sign up</button>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <section class="hero-section">
+            <h1>Expert Crop Advisory</h1>
+            <p>Make smart, data-driven decisions for your farm with live weather, market insights, and tailored AI
+                recommendations.</p>
+        </section>
+
+        <section class="form-container">
+            <h2>Enter Farm Details</h2>
+            <form id="advisory-form">
+                <div class="input-group">
+                    <label>Soil Type</label>
+                    <select id="soil-type">
+                        <option>Black Soil</option>
+                        <option>Red Soil</option>
+                        <option>Alluvial Soil</option>
+                        <option>Clay Soil</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Location (City/District)</label>
+                    <input type="text" id="location-input" placeholder="e.g. Bathinda">
+                </div>
+
+                <div class="input-group">
+                    <label>Season</label>
+                    <select id="season-type">
+                        <option>Kharif</option>
+                        <option>Rabi</option>
+                        <option>Zaid</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="primary-btn">Get Recommendation</button>
+            </form>
+
+            <div id="dashboard-response" class="dashboard-card hidden">
+                <h3>AI Crop Advisory</h3>
+                <p><strong>Crop:</strong> <span id="rec-crop">Waiting for input...</span></p>
+                <p><strong>Irrigation:</strong> <span id="rec-water">Waiting for input...</span></p>
+                <p><strong>Source:</strong> <span id="rec-source">Waiting for input...</span></p>
+                <p id="rec-advice" class="advisory-text">Enter your farm details to receive a database-backed
+                    recommendation.</p>
+            </div>
+        </section>
+    </main>
+
+    <aside class="corner-widgets">
+        <div class="widget-card weather-widget">
+            <h3>Live Weather</h3>
+            <div class="widget-content">
+                <input type="text" id="cityInput" placeholder="Enter city" value="Bathinda">
+                <button type="button" onclick="getWeather()">Check</button>
+            </div>
+            <div class="weather-data">
+                <p>Temp: <strong id="temp">--</strong></p>
+                <p>Condition: <strong id="condition">--</strong></p>
+                <p>Humidity: <strong id="humidity">--</strong></p>
+            </div>
+        </div>
+
+        <div class="widget-card market-widget">
+            <h3>Market Prices</h3>
+            <button type="button" class="refresh-btn" onclick="loadPrices()">Refresh Prices</button>
+            <div class="market-data">
+                <p>Rice: <strong id="ricePrice">--</strong> / qtl</p>
+                <p>Wheat: <strong id="wheatPrice">--</strong> / qtl</p>
+                <p>Maize: <strong id="maizePrice">--</strong> / qtl</p>
+            </div>
+        </div>
+
+        <div class="widget-card chatbot-container">
+            <h3>Smart Agro Assistant</h3>
+            <div id="chat-box" class="chat-box">
+                <div class="assistant-message">Hello! Ask me about crops, irrigation, weather, or mandi prices.</div>
+            </div>
+            <div class="chat-input-row">
+                <input type="text" id="chat-input" placeholder="Ask about crops...">
+                <button type="button" onclick="sendMessage()">Send</button>
+            </div>
+        </div>
+    </aside>
+
+    <footer>
+        <p>Smart Crop Advisory System - Student Project</p>
+        <p>Designed to empower farmers using technology. Contact: smartagro@gmail.com</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

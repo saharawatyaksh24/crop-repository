@@ -1,0 +1,357 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Outfit", sans-serif;
+}
+
+body {
+    background-color: #f4fbf7;
+    color: #2c3e50;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.95);
+    padding: 15px 40px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+    color: #27ae60;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #34495e;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: #27ae60;
+}
+
+.login-btn {
+    background: #27ae60;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.1s;
+}
+
+.login-btn:hover {
+    background: #219150;
+    transform: translateY(-2px);
+}
+
+.main-content {
+    max-width: 700px;
+    margin: 60px 40px;
+}
+
+.hero-section h1 {
+    font-size: 3rem;
+    color: #2c3e50;
+    margin-bottom: 10px;
+    line-height: 1.2;
+}
+
+.hero-section p {
+    font-size: 1.15rem;
+    color: #7f8c8d;
+    margin-bottom: 40px;
+}
+
+.form-container {
+    background: white;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.form-container h2 {
+    margin-bottom: 25px;
+    color: #27ae60;
+    font-size: 1.6rem;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #34495e;
+}
+
+.input-group input,
+.input-group select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #dfe6e9;
+    border-radius: 10px;
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s;
+    background-color: #fcfcfc;
+}
+
+.input-group input:focus,
+.input-group select:focus,
+.chat-input-row input:focus,
+.widget-content input:focus {
+    border-color: #27ae60;
+    box-shadow: 0 0 0 3px rgba(39, 174, 96, 0.1);
+}
+
+.primary-btn {
+    width: 100%;
+    padding: 15px;
+    background: #27ae60;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 15px;
+}
+
+.primary-btn:hover {
+    background: #219150;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(33, 145, 80, 0.3);
+}
+
+.primary-btn:disabled {
+    cursor: wait;
+    opacity: 0.75;
+    transform: none;
+    box-shadow: none;
+}
+
+.dashboard-card {
+    margin-top: 30px;
+    padding: 20px;
+    background: #f0fdf4;
+    border-left: 5px solid #27ae60;
+    border-radius: 10px;
+}
+
+.dashboard-card h3 {
+    margin-bottom: 10px;
+    color: #27ae60;
+}
+
+.advisory-text {
+    margin-top: 14px;
+    color: #2c3e50;
+}
+
+.corner-widgets {
+    position: fixed;
+    top: 120px;
+    right: 40px;
+    width: 320px;
+    max-height: calc(100vh - 140px);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    z-index: 50;
+}
+
+.widget-card {
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+    transition: transform 0.3s;
+}
+
+.widget-card:hover {
+    transform: translateY(-5px);
+}
+
+.widget-card h3 {
+    margin-bottom: 15px;
+    color: #34495e;
+    font-size: 1.2rem;
+    font-weight: 700;
+    border-bottom: 1px solid #ecf0f1;
+    padding-bottom: 8px;
+}
+
+.widget-content,
+.chat-input-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.widget-content input,
+.chat-input-row input {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #dfe6e9;
+    border-radius: 8px;
+    outline: none;
+}
+
+.widget-content button,
+.refresh-btn,
+.chat-input-row button {
+    padding: 10px 15px;
+    background: #3498db;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.3s;
+}
+
+.widget-content button:hover,
+.refresh-btn:hover,
+.chat-input-row button:hover {
+    background: #2980b9;
+}
+
+.refresh-btn {
+    margin-bottom: 15px;
+    width: 100%;
+}
+
+.weather-data p,
+.market-data p {
+    font-size: 0.95rem;
+    color: #7f8c8d;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.weather-data strong,
+.market-data strong {
+    color: #2c3e50;
+    font-weight: 700;
+}
+
+.chatbot-container {
+    width: 100%;
+}
+
+.chat-box {
+    min-height: 170px;
+    max-height: 220px;
+    overflow-y: auto;
+    margin-bottom: 12px;
+    padding-right: 4px;
+    font-size: 14px;
+}
+
+.assistant-message,
+.user-message {
+    padding: 10px 12px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+}
+
+.assistant-message {
+    background: #eef8ff;
+    color: #2c3e50;
+}
+
+.user-message {
+    background: #e8f7ee;
+    color: #22543d;
+    text-align: right;
+}
+
+@media (max-width: 1100px) {
+    .corner-widgets {
+        position: relative;
+        top: 0;
+        right: 0;
+        width: 100%;
+        max-width: 700px;
+        flex-direction: column;
+        margin: 0 auto 20px;
+        padding: 0 40px;
+    }
+
+    .main-content {
+        max-width: 100%;
+        margin-bottom: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        padding: 15px 20px;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 16px;
+    }
+
+    .corner-widgets {
+        padding: 0 20px;
+    }
+
+    .main-content {
+        margin: 20px;
+    }
+
+    .form-container {
+        padding: 24px;
+    }
+}
+
+footer {
+    text-align: center;
+    padding: 40px;
+    color: #95a5a6;
+    font-size: 0.9rem;
+    margin-top: 60px;
+    background-color: white;
+    border-top: 1px solid #ecf0f1;
+}
+
+footer p {
+    margin-bottom: 5px;
+}

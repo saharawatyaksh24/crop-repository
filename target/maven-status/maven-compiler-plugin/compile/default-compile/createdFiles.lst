@@ -1,0 +1,4 @@
+com\smartagro\controller\ApiController.class
+com\smartagro\repository\CropRepository.class
+com\smartagro\SmartAgroApplication.class
+com\smartagro\entity\Crop.class
